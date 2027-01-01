@@ -1,9 +1,30 @@
-<!-- 15 · contacts — TODO: build the contacts page. Read README.md and look at preview.png -->
-<div class="contacts-dummy">
-  <div class="dummy dummy--fill">
-    <span class="dummy__num">15</span><button class="dummy__info" type="button" data-info="contacts" title="Details" aria-label="Details">i</button>
-    <b class="dummy__title">contacts</b>
-    <small class="dummy__text">Title · find a person · one card per person (avatar, plan, name, email, badges, Write, Switch)</small>
-    <small class="dummy__text"><b data-field="count"></b></small>
-  </div>
-</div>
+<section class="contacts" aria-labelledby="contacts-title">
+  <header class="contacts__header">
+    <div>
+      <h1 class="contacts__title" id="contacts-title">Contacts</h1>
+      <p class="contacts__count" data-field="count"></p>
+    </div>
+    <label class="contacts__search">
+      <i data-icon="search" aria-hidden="true"></i>
+      <input class="input" type="search" data-search placeholder="Find a person..." aria-label="Find a person by name or email">
+    </label>
+  </header>
+  <div class="contacts__grid" data-list></div>
+  <p class="contacts__empty" data-empty hidden>No people match your search.</p>
+</section>
+
+<template id="tpl-contact-person">
+  <article class="contacts__card">
+    <div class="contacts__identity">
+      <span class="avatar avatar--xl contacts__avatar" data-avatar aria-hidden="true"></span>
+      <span class="plan-pill" data-plan></span>
+    </div>
+    <h2 class="contacts__name" data-field="name"></h2>
+    <p class="contacts__email" data-field="email"></p>
+    <div class="contacts__badges" data-badges></div>
+    <div class="contacts__actions">
+      <button class="btn btn--primary contacts__write" type="button" data-act="write">Write</button>
+      <button class="btn contacts__switch" type="button" data-act="switch">Switch</button>
+    </div>
+  </article>
+</template>
